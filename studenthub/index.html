@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free academic, engineering and PDF tools for students">
+<title>StudentHub | Student workspace</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+</head><body>
+<aside class="sidebar" id="sidebar">
+<a class="brand" href="#home"><b>S</b><span>Student<span>Hub</span><small>STUDENT WORKSPACE</small></span></a>
+<p class="nav-label">WORKSPACE</p>
+<a class="nav-link active" href="#home">▦ &nbsp; Overview</a>
+<a class="nav-link" href="#academic">◫ &nbsp; Academic tools</a>
+<a class="nav-link" href="#engineering">⌘ &nbsp; Engineering</a>
+<a class="nav-link" href="#pdf">▤ &nbsp; PDF workspace</a>
+<div class="sidebar-bottom"><strong>✦ Built for students</strong><p>Simple tools for study, projects and everyday tasks.</p><small>StudentHub · Free tools</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><button id="menuBtn" class="icon mobile">☰</button><div>Workspace <span>/</span> <b id="crumb">Overview</b></div><div class="top-right"><i></i> All tools ready <button class="icon" id="themeBtn">☾</button></div></header>
+
+<section id="home" class="section">
+<div class="hero"><div><small>YOUR STUDY WORKSPACE</small><h1>Study smarter.<br><em>Get more done.</em></h1><p>A practical collection of free tools for assignments, calculations and everyday student tasks.</p></div><div class="hero-art"><b>S<sup>+</sup></b></div></div>
+<div class="search"><span>⌕</span><input id="search" placeholder="Search calculators, engineering tools, PDF tools..."></div>
+<div class="heading"><div><small>QUICK ACCESS</small><h2>Popular tools</h2></div><small>START HERE</small></div>
+<div class="cards" id="quickCards">
+<article class="card" data-key="percentage marks academic"><div class="ico purple">％</div><small>ACADEMIC</small><h3>Percentage calculator</h3><p>Convert marks into a percentage.</p><a href="#academic">Open tool →</a></article>
+<article class="card" data-key="attendance classes academic"><div class="ico blue">◷</div><small>ACADEMIC</small><h3>Attendance calculator</h3><p>Check attendance and classes needed.</p><a href="#academic">Open tool →</a></article>
+<article class="card" data-key="cgpa sgpa grade academic"><div class="ico green">∑</div><small>ACADEMIC</small><h3>CGPA average</h3><p>Calculate a simple grade average.</p><a href="#academic">Open tool →</a></article>
+<article class="card" data-key="ohms law voltage current resistance engineering"><div class="ico orange">Ω</div><small>ENGINEERING</small><h3>Ohm's law</h3><p>Find voltage, current or resistance.</p><a href="#engineering">Open tool →</a></article>
+</div>
+<div class="heading"><div><small>EXPLORE</small><h2>Tool categories</h2></div></div>
+<div class="categories"><a href="#academic">▣ <span><b>Academic tools</b><small>Marks, attendance and grades</small></span> →</a><a href="#engineering">⌘ <span><b>Engineering tools</b><small>Electrical, maths and conversions</small></span> →</a><a href="#pdf">▤ <span><b>PDF workspace</b><small>Merge, extract and create PDFs</small></span> →</a></div>
+</section>
+
+<section id="academic" class="section"><div class="heading"><div><small>STUDY ESSENTIALS</small><h2>Academic tools</h2><p>Quick calculations for everyday college work.</p></div></div>
+<div class="grid">
+<div class="panel"><h3>％ Percentage calculator</h3><p>Obtained marks ÷ total marks × 100</p><div class="fields"><label>Obtained marks<input id="obtained" type="number" min="0" placeholder="e.g. 425"></label><label>Total marks<input id="total" type="number" min="1" placeholder="e.g. 500"></label></div><button id="percentBtn">Calculate percentage</button><output id="percentOut">Your result will appear here.</output></div>
+<div class="panel"><h3>◷ Attendance calculator</h3><p>Current attendance and classes needed for your target.</p><div class="fields"><label>Classes attended<input id="attended" type="number" min="0" placeholder="e.g. 36"></label><label>Total classes<input id="held" type="number" min="1" placeholder="e.g. 45"></label></div><label>Target attendance (%)<input id="target" type="number" min="1" max="99" value="75"></label><button id="attendanceBtn">Calculate attendance</button><output id="attendanceOut">Your result will appear here.</output></div>
+<div class="panel"><h3>∑ CGPA / SGPA simple average</h3><p>Enter grade points separated by commas.</p><label>Grade points<input id="grades" placeholder="e.g. 8.2, 7.5, 9, 8"></label><button id="gradeBtn">Calculate average</button><output id="gradeOut">Your result will appear here.</output><small class="note">This is a simple average. Official university SGPA/CGPA may use course credits and specific rules.</small></div>
+</div></section>
+
+<section id="engineering" class="section"><div class="heading"><div><small>FOR BUILDERS & PROBLEM SOLVERS</small><h2>Engineering tools</h2><p>Handy calculators and converters for engineering study.</p></div></div>
+<div class="grid">
+<div class="panel"><h3>Ω Ohm's law calculator</h3><p>Enter exactly two values to calculate the third.</p><div class="fields"><label>Voltage (V)<input id="voltage" type="number" min="0" placeholder="Voltage"></label><label>Current (A)<input id="current" type="number" min="0" placeholder="Current"></label></div><label>Resistance (Ω)<input id="resistance" type="number" min="0" placeholder="Resistance"></label><button id="ohmBtn">Calculate missing value</button><output id="ohmOut">Enter any two values.</output></div>
+<div class="panel"><h3>⇄ Unit converter</h3><p>Convert common length, mass and temperature units.</p><div class="fields"><label>Value<input id="unitValue" type="number" placeholder="Enter value"></label><label>Conversion<select id="unitType"><option value="mft">Metres → feet</option><option value="ftm">Feet → metres</option><option value="kmi">Kilometres → miles</option><option value="mik">Miles → kilometres</option><option value="klb">Kilograms → pounds</option><option value="lbk">Pounds → kilograms</option><option value="cf">Celsius → Fahrenheit</option><option value="fc">Fahrenheit → Celsius</option></select></label></div><button id="unitBtn">Convert</button><output id="unitOut">Your conversion will appear here.</output></div>
+<div class="panel"><h3>01 Number system converter</h3><p>Convert binary, decimal and hexadecimal numbers.</p><div class="fields"><label>Number<input id="numberValue" placeholder="e.g. 101101"></label><label>Input format<select id="numberBase"><option value="2">Binary</option><option value="10">Decimal</option><option value="16">Hexadecimal</option></select></label></div><button id="numberBtn">Convert number</button><output id="numberOut">Results will appear here.</output></div>
+<div class="panel"><h3>√ Scientific calculator</h3><p>Arithmetic, square root, square and powers.</p><label>Expression<input id="expression" placeholder="Examples: (12+8)*3 or sqrt(144)"></label><small class="note">Supports + − * /, parentheses, sqrt(number), square(number), pow(base,exponent).</small><button id="mathBtn">Calculate</button><output id="mathOut">Your answer will appear here.</output></div>
+</div></section>
+
+<section id="pdf" class="section"><div class="heading"><div><small>DOCUMENT WORKSPACE</small><h2>PDF tools</h2><p>Files are processed in your browser. Internet is needed to load the PDF library.</p></div></div>
+<div class="grid pdf-grid">
+<div class="panel"><div class="ico blue">▤</div><h3>Merge PDF files</h3><p>Combine multiple PDF files into one document.</p><input id="mergeFiles" type="file" accept=".pdf,application/pdf" multiple><button id="mergeBtn">Merge PDFs</button><output id="mergeOut">Select two or more PDF files.</output></div>
+<div class="panel"><div class="ico purple">▧</div><h3>Extract PDF pages</h3><p>Save selected pages as a new PDF. Example: 1-3,5</p><input id="splitFile" type="file" accept=".pdf,application/pdf"><label>Pages to extract<input id="pageRange" placeholder="e.g. 1-3,5"></label><button id="splitBtn">Extract pages</button><output id="splitOut">Choose a PDF and enter page numbers.</output></div>
+<div class="panel"><div class="ico green">▣</div><h3>Images to PDF</h3><p>Turn JPG or PNG images into a single PDF file.</p><input id="imageFiles" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple><button id="imageBtn">Create PDF</button><output id="imageOut">Select one or more JPG/PNG images.</output></div>
+</div><div class="privacy"><b>🔒 File privacy</b><p>PDF operations run locally in your browser using JavaScript. Files are not uploaded to a StudentHub server. Keep your own backups.</p></div>
+</section>
+<footer><b>Student<span>Hub</span></b><p>Useful tools. Less busywork.</p><small>© <span id="year"></span> StudentHub · Independent student project</small></footer>
+</main><script src="script.js"></script></body></html>
